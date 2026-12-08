@@ -26,6 +26,7 @@ public class Puzzle8 {
 
         System.out.printf("Part A: " + StringUtils.substring(current, start - 1, start + length - 1));
 
+        // this just will not work.
         loop = 1;
         String currentB = seed;
         long cuttoff = 0;
