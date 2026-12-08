@@ -44,8 +44,8 @@ public class Puzzle8 {
     private static String getCharAt(String seed, long position) {
         while (position > seed.length()) {
             long steps = getNumberOfStepsToReachPosition(seed, position);
-            long lengthBeforeFinalStepStep = lengthAfterStep(seed, steps - 1);
-            long positionInFinalStepBlock = position - lengthBeforeFinalStepStep;
+            long lengthBeforeFinalStep = lengthAfterStep(seed, steps - 1);
+            long positionInFinalStepBlock = position - lengthBeforeFinalStep;
 
             // each step copies steps number of characters in reverse order.
             // so the character came from steps + steps - positionInFinalStepBlock
