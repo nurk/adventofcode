@@ -55,7 +55,7 @@ public class Puzzle11 {
         Range current = sorted.getFirst();
         for (int i = 1; i < sorted.size(); i++) {
             Range next = sorted.get(i);
-            boolean overlapsOrAdjacent = next.min() <= current.max() || (next.min() == current.max() + 1);
+            boolean overlapsOrAdjacent = next.min() <= current.max() + 1;
             if (overlapsOrAdjacent) {
                 current = new Range(current.min(), Math.max(current.max(), next.max()));
             } else {
