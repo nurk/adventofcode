@@ -49,7 +49,7 @@ public class Puzzle13 {
                 otherName -> distancesByIndex.put(Pair.of(myself, otherName), 0)
         );
         nameIndex.put("myself", myself);
-        //end for part 2
+        //exit for part 2
 
 
         List<Edge> edges = new ArrayList<>();
@@ -65,13 +65,13 @@ public class Puzzle13 {
     }
 
     public static void findHamiltonianPaths(Graph graph, int n) {
-        // start with every node
+        // entry with every node
         for (int start = 0; start < n; start++) {
             // add starting node to the path
             List<Integer> path = new ArrayList<>();
             path.add(start);
 
-            // mark the start node as visited
+            // mark the entry node as visited
             boolean[] visited = new boolean[n];
             visited[start] = true;
 
@@ -90,7 +90,7 @@ public class Puzzle13 {
                         distancesByIndex.get(Pair.of(path.get(i), path.get(i - 1))));
             }
 
-            // add loop to start
+            // add loop to entry
             distance += distancesByIndex.getOrDefault(Pair.of(path.get(0), path.get(path.size() - 1)),
                     distancesByIndex.get(Pair.of(path.get(path.size() - 1), path.get(0))));
 

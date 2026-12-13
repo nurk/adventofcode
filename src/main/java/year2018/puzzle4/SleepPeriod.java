@@ -20,8 +20,8 @@ public class SleepPeriod {
     @Override
     public String toString() {
         return "SleepPeriod{" +
-                "start=" + start +
-                ", end=" + end +
+                "entry=" + start +
+                ", exit=" + end +
                 '}';
     }
 

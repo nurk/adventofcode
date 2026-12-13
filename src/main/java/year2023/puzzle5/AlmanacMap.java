@@ -28,7 +28,7 @@ public class AlmanacMap {
         return "AlmanacMap{" +
                 "source=" + source +
                 ", destination=" + destination +
-                ", length=" + length +
+                ", cost=" + length +
                 '}';
     }
 }

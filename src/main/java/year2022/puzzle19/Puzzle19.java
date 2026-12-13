@@ -266,7 +266,7 @@ public class Puzzle19 {
 
         private int findMaxGeodeCount(int totalMinutes) {
             // this is LIFO
-            // we want to get to an end fast because we want to limit the number of viable new states
+            // we want to get to an exit fast because we want to limit the number of viable new states
             Deque<State> toCheck = new ArrayDeque<>();
             Set<State> seen = new HashSet<>();
             int maxGeodeCount = 0;

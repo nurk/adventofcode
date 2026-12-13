@@ -41,13 +41,13 @@ public class Puzzle9 {
     }
 
     public static void findHamiltonianPaths(Graph graph, int n) {
-        // start with every node
+        // entry with every node
         for (int start = 0; start < n; start++) {
             // add starting node to the path
             List<Integer> path = new ArrayList<>();
             path.add(start);
 
-            // mark the start node as visited
+            // mark the entry node as visited
             boolean[] visited = new boolean[n];
             visited[start] = true;
 

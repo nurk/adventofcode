@@ -16,12 +16,12 @@ public class Puzzle12 {
                     caves.computeIfAbsent(split[1], s -> new ArrayList<>()).add(split[0]);
                 });
 
-        System.out.println(countPaths(new LinkedList<>(List.of("start")), caves, false));
-        System.out.println(countPaths(new LinkedList<>(List.of("start")), caves, true));
+        System.out.println(countPaths(new LinkedList<>(List.of("entry")), caves, false));
+        System.out.println(countPaths(new LinkedList<>(List.of("entry")), caves, true));
     }
 
     private static int countPaths(Deque<String> path, Map<String, List<String>> caves, boolean allowTwice) {
-        if ("end".equals(path.peek())) {
+        if ("exit".equals(path.peek())) {
             return 1;
         }
         AtomicInteger count = new AtomicInteger();
@@ -34,7 +34,7 @@ public class Puzzle12 {
                 path.push(neighbour);
                 count.getAndAdd(countPaths(path, caves, allowTwice));
                 path.remove();
-            } else if (!"start".equals(neighbour) && !"end".equals(neighbour) && allowTwice) {
+            } else if (!"entry".equals(neighbour) && !"exit".equals(neighbour) && allowTwice) {
                 path.push(neighbour);
                 count.getAndAdd(countPaths(path, caves, false));
                 path.remove();

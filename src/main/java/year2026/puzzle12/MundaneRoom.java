@@ -11,7 +11,7 @@ public class MundaneRoom {
 
     private final String[][] board;
     @Getter
-    private List<MundaneRoomShortestPath> shortestPaths = new ArrayList<>();
+    private List<ShortestPath> shortestPaths = new ArrayList<>();
 
     public MundaneRoom(List<String> input) {
         board = new String[input.size()][input.getFirst().length()];
@@ -46,28 +46,28 @@ public class MundaneRoom {
         long topToRight = shortestPath(top, right);
 
         if (leftToRight != Long.MAX_VALUE) {
-            shortestPaths.add(new MundaneRoomShortestPath("L", "R", leftToRight));
-            shortestPaths.add(new MundaneRoomShortestPath("R", "L", leftToRight));
+            shortestPaths.add(new ShortestPath("L", "R", leftToRight));
+            shortestPaths.add(new ShortestPath("R", "L", leftToRight));
         }
         if (leftToTop != Long.MAX_VALUE) {
-            shortestPaths.add(new MundaneRoomShortestPath("L", "T", leftToTop));
-            shortestPaths.add(new MundaneRoomShortestPath("T", "L", leftToTop));
+            shortestPaths.add(new ShortestPath("L", "T", leftToTop));
+            shortestPaths.add(new ShortestPath("T", "L", leftToTop));
         }
         if (leftToBottom != Long.MAX_VALUE) {
-            shortestPaths.add(new MundaneRoomShortestPath("L", "B", leftToBottom));
-            shortestPaths.add(new MundaneRoomShortestPath("B", "L", leftToBottom));
+            shortestPaths.add(new ShortestPath("L", "B", leftToBottom));
+            shortestPaths.add(new ShortestPath("B", "L", leftToBottom));
         }
         if (bottomToTop != Long.MAX_VALUE) {
-            shortestPaths.add(new MundaneRoomShortestPath("B", "T", bottomToTop));
-            shortestPaths.add(new MundaneRoomShortestPath("T", "B", bottomToTop));
+            shortestPaths.add(new ShortestPath("B", "T", bottomToTop));
+            shortestPaths.add(new ShortestPath("T", "B", bottomToTop));
         }
         if (bottomToRight != Long.MAX_VALUE) {
-            shortestPaths.add(new MundaneRoomShortestPath("B", "R", bottomToRight));
-            shortestPaths.add(new MundaneRoomShortestPath("R", "B", bottomToRight));
+            shortestPaths.add(new ShortestPath("B", "R", bottomToRight));
+            shortestPaths.add(new ShortestPath("R", "B", bottomToRight));
         }
         if (topToRight != Long.MAX_VALUE) {
-            shortestPaths.add(new MundaneRoomShortestPath("T", "R", topToRight));
-            shortestPaths.add(new MundaneRoomShortestPath("R", "T", topToRight));
+            shortestPaths.add(new ShortestPath("T", "R", topToRight));
+            shortestPaths.add(new ShortestPath("R", "T", topToRight));
         }
     }
 
@@ -102,10 +102,10 @@ public class MundaneRoom {
     private List<Point> getValidNeighbors(Point current) {
         List<Point> neighbors = new ArrayList<>();
         Point[] potentialNeighbors = {
-                new Point(current.row - 1, current.column),
-                new Point(current.row + 1, current.column),
-                new Point(current.row, current.column - 1),
-                new Point(current.row, current.column + 1)
+                Point.of(current.row() - 1, current.column()),
+                Point.of(current.row() + 1, current.column()),
+                Point.of(current.row(), current.column() - 1),
+                Point.of(current.row(), current.column() + 1)
         };
         for (Point neighbor : potentialNeighbors) {
             if (isValidPoint(neighbor)) {
@@ -117,7 +117,7 @@ public class MundaneRoom {
 
     private boolean isValidPoint(Point point) {
         try {
-            return board[point.row][point.column].equals(".");
+            return board[point.row()][point.column()].equals(".");
         } catch (ArrayIndexOutOfBoundsException e) {
             return false;
         }
@@ -129,11 +129,5 @@ public class MundaneRoom {
         return Arrays.stream(board)
                 .map(points -> String.join("", points))
                 .collect(joining("\n"));
-    }
-
-    public record MundaneRoomShortestPath(String start, String end, long length) {
-    }
-
-    public record Point(int row, int column) {
     }
 }

@@ -90,7 +90,7 @@ public class Spring {
                 .reduce(0, Integer::sum) + nonFinishedGroups.size() - 1;
 
         if (placesNeeded > unfinishedPart.length()) {
-            //System.out.println("Not enough places: " + pattern + " needs " + placesNeeded + " but has " + unfinishedPart.length());
+            //System.out.println("Not enough places: " + pattern + " needs " + placesNeeded + " but has " + unfinishedPart.cost());
             return false;
         }
         return true;

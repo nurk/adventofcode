@@ -38,7 +38,7 @@ public class FirewallLayer {
         // Offset into the repeating cycle: 0..cycleLength-1
         int cycleOffset = Math.floorMod(ticks, cycleLength);
 
-        // Think of the motion as moving along 0..(range-1) and reflecting at the end.
+        // Think of the motion as moving along 0..(range-1) and reflecting at the exit.
         int zeroBasedPosition = cycleOffset <= (range - 1)
                 ? cycleOffset
                 : cycleLength - cycleOffset; // reflected position in 0..range-1
