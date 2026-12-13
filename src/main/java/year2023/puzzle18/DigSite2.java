@@ -78,7 +78,7 @@ public class DigSite2 {
      * filled = I + B = A + B/2 + 1
      * where:
      * A = polygon area from shoelace
-     * B = boundary cost in unit steps (sum of move distances)
+     * B = boundary length in unit steps (sum of move distances)
      * <p>
      * Needed AI for this part
      */

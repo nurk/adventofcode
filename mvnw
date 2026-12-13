@@ -152,7 +152,7 @@ find_maven_basedir() {
     if [ -d "${wdir}" ]; then
       wdir=`cd "$wdir/.."; pwd`
     fi
-    # exit of workaround
+    # end of workaround
   done
   printf '%s' "$(cd "$basedir"; pwd)"
 }

@@ -42,9 +42,9 @@ public class SpringAI {
 
     // Dynamic-programming style recursive solver
     // pattern: the full pattern string
-    // i: current index in pattern (0..pattern.cost())
+    // i: current index in pattern (0..pattern.length())
     // groupIndex: current index in groups list (0..groups.size())
-    // runLength: cost of the current consecutive '#' run
+    // runLength: length of the current consecutive '#' run
     private long solvePatternRecursive(String pattern,
                                        int i,
                                        int groupIndex,
@@ -61,7 +61,7 @@ public class SpringAI {
 
         long result;
 
-        // Base case: reached exit of pattern
+        // Base case: reached end of pattern
         if (i == n) {
             result = isCompleteConfiguration(groupIndex, runLength, groups) ? 1L : 0L;
             memo.put(key, result);
@@ -97,7 +97,7 @@ public class SpringAI {
         return result;
     }
 
-    // Check if, at the exit of the pattern, the current group index and run cost
+    // Check if, at the end of the pattern, the current group index and run length
     // describe a configuration that exactly matches all required groups.
     private boolean isCompleteConfiguration(int groupIndex, int runLength, List<Integer> groups) {
         if (runLength > 0) {

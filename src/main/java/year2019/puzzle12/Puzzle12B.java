@@ -6,7 +6,7 @@ import java.math.BigInteger;
 
 public class Puzzle12B {
     // this is stupid :(
-    // in the exit I stole this from https://github.com/rlmhermans/advent2019/tree/master/src/Day12b
+    // in the end I stole this from https://github.com/rlmhermans/advent2019/tree/master/src/Day12b
     public static void main(String[] args) {
 //        Moon moon1 = new Moon(-1, 0, 2);
 //        Moon moon2 = new Moon(2, -10, -7);

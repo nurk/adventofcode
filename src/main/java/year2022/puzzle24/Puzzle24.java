@@ -38,8 +38,8 @@ public class Puzzle24 {
         int toEnd = shortestPath(startPosition, endPosition);
         System.out.println("Part A: " + toEnd);
         int backToStart = toEnd + shortestPath(new Position(endPosition.row, endPosition.col, toEnd), startPosition);
-        System.out.println("Go back to entry to pick up the snacks: " + backToStart);
-        System.out.println("Go back to exit for part B: " + (backToStart + shortestPath(new Position(startPosition.row,
+        System.out.println("Go back to start to pick up the snacks: " + backToStart);
+        System.out.println("Go back to end for part B: " + (backToStart + shortestPath(new Position(startPosition.row,
                         startPosition.col,
                         backToStart),
                 endPosition)));

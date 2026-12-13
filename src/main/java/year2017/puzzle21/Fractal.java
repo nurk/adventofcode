@@ -68,8 +68,8 @@ public class Fractal {
                              int blockRow,
                              int blockCol) {
         for (int i = 0; i < blockToInsert.length; i++) {
-//            for (int j = 0; j < blockToInsert.cost; j++) {
-//                newGrid[blockRow * blockToInsert.cost + i][blockCol * blockToInsert.cost + j] = blockToInsert[i][j];
+//            for (int j = 0; j < blockToInsert.length; j++) {
+//                newGrid[blockRow * blockToInsert.length + i][blockCol * blockToInsert.length + j] = blockToInsert[i][j];
 //            }
             System.arraycopy(blockToInsert[i],
                     0,

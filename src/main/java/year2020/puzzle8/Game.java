@@ -24,7 +24,7 @@ public class Game {
         }
 
         executeInstruction();
-        System.out.println("Found the exit " + accumulator);
+        System.out.println("Found the end " + accumulator);
         return accumulator;
     }
 

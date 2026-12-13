@@ -86,7 +86,7 @@ public class MazeB {
             }
 
             if (current.position.equals(end)) {
-                System.out.println("found exit");
+                System.out.println("found end");
                 endPairs.add(costSoFarFromMap);
                 costSoFar.remove(current);
                 continue;

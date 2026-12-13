@@ -47,7 +47,7 @@ public class Puzzle22 {
 
         Node hole = nodes.stream().filter(n -> n.getUsed() == 0).findFirst().orElseThrow();
 
-        // Target data starts at the top-right corner (maxX, 0); it needs to exit up at (0, 0).
+        // Target data starts at the top-right corner (maxX, 0); it needs to end up at (0, 0).
         int targetX = maxX;
         int targetY = 0;
 

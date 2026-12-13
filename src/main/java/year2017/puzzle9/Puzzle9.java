@@ -19,7 +19,7 @@ public class Puzzle9 {
         long depth = 0;
         long garbageChars = 0;
         Deque<String> stack = new ArrayDeque<>();
-        stack.push("entry");
+        stack.push("start");
 
         long index = 0;
         while (index < input.length()) {

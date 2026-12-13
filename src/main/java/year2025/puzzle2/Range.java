@@ -63,8 +63,8 @@ public class Range {
     @Override
     public String toString() {
         return "Range{" +
-                "entry=" + start +
-                ", exit=" + end +
+                "start=" + start +
+                ", end=" + end +
                 '}';
     }
 }
