@@ -11,7 +11,7 @@ public class MundaneRoom {
 
     private final String[][] board;
     @Getter
-    private List<ShortestPath> shortestPaths = new ArrayList<>();
+    private final List<ShortestPath> shortestPaths = new ArrayList<>();
 
     public MundaneRoom(List<String> input) {
         board = new String[input.size()][input.getFirst().length()];

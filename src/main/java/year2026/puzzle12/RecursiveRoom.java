@@ -32,12 +32,11 @@ public class RecursiveRoom {
     }
 
     public Long shortestPathLength(Point start, Point end, String entryDirection, String exitDirection, Map<String, Room> rooms) {
-        Room endRoom = rooms.get(board[end.row()][end.column()]);
         Deque<Pair<Point, String>> queue = new ArrayDeque<>();
         Map<Pair<Point, String>, Pair<List<Point>, Long>> costSoFar = new HashMap<>();
 
         Room startRoom = rooms.get(board[start.row()][start.column()]);
-        startRoom.getMundaneRoom().getShortestPaths()
+        startRoom.getCurrentShortestPaths()
                 .stream()
                 .filter(p -> p.entry().equals(entryDirection))
                 .forEach(p -> {
@@ -48,14 +47,13 @@ public class RecursiveRoom {
         while (!queue.isEmpty()) {
             Pair<Point, String> current = queue.pop();
 
-            if (current.getValue0().equals(end) && endRoom.getMundaneCost(current.getValue1().substring(1), exitDirection).isPresent()) {
-                System.out.println("Found path from " + costSoFar.get(current).getValue0().getFirst() + " to " + costSoFar.get(current).getValue0().getLast() + " with cost: " + (costSoFar.get(current).getValue1() + endRoom.getMundaneCost(current.getValue1().substring(1), exitDirection).get()));
-                return costSoFar.get(current).getValue1() + endRoom.getMundaneCost(current.getValue1().substring(1), exitDirection).get();
+            if (current.getValue0().equals(end) && current.getValue1().substring(1).equals(exitDirection)) {
+                return costSoFar.get(current).getValue1();
             }
 
             long currentCost = costSoFar.get(current).getValue1();
 
-            for (Triplet<Point, Long, String> next : getNexts(current, rooms)) {
+            for (Triplet<Point, Long, String> next : getNextCandidates(current, rooms)) {
                 long newCost = currentCost + next.getValue1();
                 Pair<Point, String> nextPair = Pair.with(next.getValue0(), next.getValue2());
                 if (!costSoFar.containsKey(nextPair) || newCost < costSoFar.get(nextPair).getValue1()) {
@@ -70,9 +68,9 @@ public class RecursiveRoom {
         return Long.MAX_VALUE;
     }
 
-    private List<Triplet<Point, Long, String>> getNexts(Pair<Point, String> current,
-                                                        Map<String, Room> rooms) {
-        List<Triplet<Point, Long, String>> nexts = new ArrayList<>();
+    private List<Triplet<Point, Long, String>> getNextCandidates(Pair<Point, String> current,
+                                                                 Map<String, Room> rooms) {
+        List<Triplet<Point, Long, String>> nextCandidates = new ArrayList<>();
 
         String currentExit = current.getValue1().substring(1);
 
@@ -93,41 +91,25 @@ public class RecursiveRoom {
                 default -> throw new IllegalStateException("Unexpected value: " + currentExit);
             };
 
-            nextRoom.getMundaneRoom().getShortestPaths()
+            nextRoom.getCurrentShortestPaths()
                     .stream()
                     .filter(p -> p.entry().equals(nextEntry))
-                    .forEach(p -> {
-                        nexts.add(Triplet.with(nextPoint, p.cost(), nextEntry + p.exit()));
-                    });
+                    // +1 because moving to a new room is also a move!!
+                    // These are the 6 I was missing all along and tried to solve with
+                    // adding the last move again in the end condition which happened to be 6
+                    // for the test input
+                    .forEach(p -> nextCandidates.add(Triplet.with(nextPoint, p.cost() + 1, nextEntry + p.exit())));
 
         }
-        return nexts;
+        return nextCandidates;
     }
 
     private boolean isValidPoint(Point point) {
         try {
-            String s = board[point.row()][point.column()];
+            String _ = board[point.row()][point.column()];
             return true;
         } catch (ArrayIndexOutOfBoundsException e) {
             return false;
         }
-    }
-
-    public List<Point> getEntries() {
-        List<Point> entries = new ArrayList<>();
-        for (int row = 0; row < board.length; row++) {
-            entries.add(new Point(row, 0));
-        }
-
-        return entries;
-    }
-
-    public List<Point> getExits() {
-        List<Point> exits = new ArrayList<>();
-        for (int row = 0; row < board.length; row++) {
-            exits.add(new Point(row, board[row].length - 1));
-        }
-
-        return exits;
     }
 }

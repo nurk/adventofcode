@@ -6,7 +6,6 @@ import org.apache.commons.lang3.StringUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @Getter
 public class Room {
@@ -15,14 +14,21 @@ public class Room {
     private final RecursiveRoom recursiveRoom;
 
     private final List<ShortestPath> recursiveRoomShortestPaths = new ArrayList<>();
+    private List<ShortestPath> currentShortestPaths;
 
     public Room(List<List<String>> input) {
         letter = StringUtils.substringBetween(input.getFirst().getFirst(), "\"", "\"");
         recursiveRoom = new RecursiveRoom(input.get(1));
         mundaneRoom = new MundaneRoom(input.get(2));
+        currentShortestPaths = mundaneRoom.getShortestPaths();
+    }
+
+    public void expand() {
+        currentShortestPaths = List.copyOf(recursiveRoomShortestPaths);
     }
 
     public void buildRecursiveRoomShortestPaths(Map<String, Room> rooms) {
+        recursiveRoomShortestPaths.clear();
         int rows = recursiveRoom.getBoard().length;
         int columns = recursiveRoom.getBoard()[0].length;
 
@@ -62,34 +68,5 @@ public class Room {
             recursiveRoomShortestPaths.add(new ShortestPath("T", "R", topToRight));
             recursiveRoomShortestPaths.add(new ShortestPath("R", "T", topToRight));
         }
-    }
-
-    public Long shortestPathsExpanded(Map<String, Room> rooms) {
-        Long shortestPathLength = Long.MAX_VALUE;
-        for (Point entry : recursiveRoom.getEntries()) {
-            for (Point exit : recursiveRoom.getExits()) {
-                Long pathLength = recursiveRoom.shortestPathLength(entry, exit, "L", "R", rooms);
-                if (pathLength < shortestPathLength) {
-                    shortestPathLength = pathLength;
-                }
-            }
-        }
-        return shortestPathLength;
-    }
-
-    public Optional<Long> getMundaneCost(String entry, String exit) {
-        return mundaneRoom.getShortestPaths()
-                .stream()
-                .filter(p -> p.entry().equals(entry) && p.exit().equals(exit))
-                .findFirst()
-                .map(ShortestPath::cost);
-    }
-
-    public Optional<Long> getRecursiveCost(String entry, String exit) {
-        return recursiveRoomShortestPaths
-                .stream()
-                .filter(p -> p.entry().equals(entry) && p.exit().equals(exit))
-                .findFirst()
-                .map(ShortestPath::cost);
     }
 }
